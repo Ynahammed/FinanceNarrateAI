@@ -542,32 +542,71 @@ function formatCurrency(value) {
 // ── Render ───────────────────────────────────────────────────────────────────
 function renderResults(data) {
   hideLoading();
+
   document.getElementById("hero-section").style.display = "none";
+
   const rs = document.getElementById("results-section");
   rs.classList.add("active");
 
-  const { analysis, narrative } = data;
+  const analysis = data.analysis || {};
+  const narrative = data.narrative || {};
 
   // ============================================================
-  // NARRATIVE
+  // NARRATIVE (DIRECT RAW OUTPUT)
   // ============================================================
   const nb = document.getElementById("narrative-body");
-  nb.innerHTML = formatNarrative(
-    narrative?.full_text || narrative || ""
-  );
+
+  let rawNarrative = "";
+
+  // GROQ / LLM response
+  if (typeof narrative === "object" && narrative.full_text) {
+    rawNarrative = narrative.full_text;
+  }
+
+  // Plain string fallback
+  else if (typeof narrative === "string") {
+    rawNarrative = narrative;
+  }
+
+  // Legacy section summary
+  else if (
+    narrative.sections &&
+    narrative.sections.summary
+  ) {
+    rawNarrative = narrative.sections.summary;
+  }
+
+  // Empty fallback
+  else {
+    rawNarrative =
+      "No executive narrative generated.";
+  }
 
   // ============================================================
-  // KPIs
+  // FORCE DISPLAY EXACT OUTPUT
   // ============================================================
-  renderKPIs(analysis?.kpis || {});
+  nb.innerHTML = `
+    <div>
+      ${rawNarrative
+        .replace(/## (.*?)(\n|$)/g, "<h2>$1</h2>")
+        .replace(/### (.*?)(\n|$)/g, "<h3>$1</h3>")
+        .replace(/\n/g, "<br>")}
+    </div>
+  `;
 
   // ============================================================
-  // REVENUE + EXPENSE CHARTS
+  // KPI GRID
   // ============================================================
-  const rev = analysis?.revenue;
-  const exp = analysis?.expenses;
+  renderKPIs(analysis.kpis || {});
 
-  if (rev?.available && rev?.values?.length) {
+  // ============================================================
+  // CHARTS
+  // ============================================================
+  const rev = analysis.revenue;
+  const exp = analysis.expenses;
+
+  // Revenue
+  if (rev && rev.available && rev.values?.length) {
     drawSparkline(
       "rev-chart",
       rev.values,
@@ -575,12 +614,16 @@ function renderResults(data) {
     );
 
     renderRevenueTrendBars(rev);
+
   } else {
-    document.getElementById("rev-trend-bars").innerHTML =
+    document.getElementById(
+      "rev-trend-bars"
+    ).innerHTML =
       `<p style="color:#999;">No revenue trend data available.</p>`;
   }
 
-  if (exp?.available && exp?.values?.length) {
+  // Expenses
+  if (exp && exp.available && exp.values?.length) {
     drawSparkline(
       "exp-chart",
       exp.values,
@@ -589,20 +632,33 @@ function renderResults(data) {
     );
 
     renderExpenseTrendBars(exp);
+
   } else {
-    document.getElementById("exp-trend-bars").innerHTML =
+    document.getElementById(
+      "exp-trend-bars"
+    ).innerHTML =
       `<p style="color:#999;">No expense trend data available.</p>`;
   }
 
   // ============================================================
   // ANOMALIES
   // ============================================================
-  renderAnomalies(analysis?.anomalies || []);
+  renderAnomalies(
+    analysis.anomalies || []
+  );
 
   // ============================================================
-  // PERIOD BREAKDOWN
+  // PERIOD TABLE
   // ============================================================
-  renderPeriodTable(analysis?.period_breakdown || []);
+  renderPeriodTable(
+    analysis.period_breakdown || []
+  );
+
+  // ============================================================
+  // DEBUG
+  // ============================================================
+  console.log("FULL API RESPONSE:", data);
+  console.log("Narrative Object:", narrative);
 }
 
 function formatNarrative(text) {

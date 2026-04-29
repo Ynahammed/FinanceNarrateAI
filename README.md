@@ -1,14 +1,19 @@
 # FinanceNarrate AI — Executive Financial Intelligence Engine
 
-FinanceNarrate AI is an AI-powered financial analytics platform that transforms raw CSV/Excel financial datasets into boardroom-ready strategic intelligence.
+## Live Demo
 
-The system combines:
+https://financenarrateai-4.onrender.com
+
+FinanceNarrate AI is a production-deployed AI-powered financial analytics platform that transforms raw CSV/Excel financial datasets into boardroom-ready strategic intelligence.
+
+The platform combines:
 
 * Advanced financial KPI analysis
 * Revenue and expense trend visualization
 * Statistical anomaly detection
 * Executive-grade AI narrative generation using Groq LLM
-* Interactive premium frontend dashboard
+* Interactive premium dashboard
+* Cloud deployment via Render
 
 ---
 
@@ -23,15 +28,16 @@ The system combines:
   * Expenses
   * Profit
   * Period columns
-* Data cleaning and schema analysis
+* Data cleaning and schema validation
 
 ### KPI Intelligence
 
 * Total Revenue
-* Expense Ratio
+* Total Expenses
 * Net Profit
 * Profit Margin
 * Revenue Growth
+* Expense Growth
 * Volatility Metrics
 
 ### Advanced Analytics
@@ -39,7 +45,7 @@ The system combines:
 * Trend analysis
 * Expense spike detection
 * Z-score anomaly detection
-* Period-over-period breakdown
+* Period-over-period financial breakdown
 * Strategic business insights
 
 ### Generative AI Layer
@@ -47,7 +53,7 @@ The system combines:
 Powered by:
 
 * Groq API
-* Llama 3.1 model
+* Llama 3.1 LLM
 
 Generates:
 
@@ -66,7 +72,7 @@ Generates:
 * HTML5
 * CSS3
 * Vanilla JavaScript
-* Canvas visualizations
+* Canvas-based trend visualizations
 
 ### Backend
 
@@ -74,30 +80,38 @@ Generates:
 * Python
 * Pandas
 * NumPy
-* Groq API
 * HTTPX
+* Python-Dotenv
+* Groq API
+
+### Deployment
+
+* Render Cloud Hosting
+* GitHub Version Control
 
 ---
 
 ## Project Architecture
 
 ```txt id="7ze2d9"
-Frontend Dashboard
-       ↓
+User Uploads Financial Data
+          ↓
+Frontend Dashboard Interface
+          ↓
 FastAPI Backend
-       ↓
+          ↓
 Financial Analyzer Engine
-       ↓
+          ↓
 Groq LLM Narrative Engine
-       ↓
-Board-Ready Strategic Output
+          ↓
+Executive Boardroom Output
 ```
 
 ---
 
 ## Installation Guide
 
-### Clone repository
+### Clone Repository
 
 ```bash id="k7qptk"
 git clone https://github.com/yourusername/financenarrate-ai.git
@@ -106,15 +120,16 @@ cd financenarrate-ai
 
 ---
 
-### Install dependencies
+### Install Dependencies
 
 ```bash id="g3dsp7"
+cd backend
 pip install -r requirements.txt
 ```
 
 ---
 
-### Configure environment
+### Configure Environment
 
 Create `.env` inside backend folder:
 
@@ -124,7 +139,7 @@ GROQ_API_KEY=your_groq_api_key_here
 
 ---
 
-### Run backend
+### Run Locally
 
 ```bash id="76o5op"
 cd backend
@@ -133,7 +148,7 @@ python -m uvicorn main:app --reload --port 8000
 
 ---
 
-### Open app
+### Open Local App
 
 ```txt id="y99xy2"
 http://127.0.0.1:8000
@@ -141,46 +156,48 @@ http://127.0.0.1:8000
 
 ---
 
+## Deployment
+
+Live production deployment:
+
+```txt id="u4m8vx"
+https://financenarrateai-4.onrender.com
+```
+
+---
+
 ## Example Use Cases
 
 * CFO board reporting
-* Startup financial analysis
+* Startup financial intelligence
 * Investor reporting
 * Expense anomaly detection
 * Department profitability analysis
 * Strategic planning
+* SaaS financial reporting platforms
+
+---
+
+## Competitive Advantages
+
+* Real-time AI-powered financial intelligence
+* Automated board-level strategic narratives
+* Premium executive dashboard design
+* Cloud deployment ready
+* Enterprise-scale extensibility
 
 ---
 
 ## Future Enhancements
 
 * PDF board report export
-* Multi-company benchmarking
 * Forecasting engine
+* Multi-company benchmarking
+* Department segmentation
 * Voice executive summaries
-* SaaS deployment
-* Authentication dashboard
-* Real-time API integrations
-
----
-
-## Competitive Advantages
-
-* Real-time financial intelligence
-* LLM-powered narrative generation
-* Premium investor-grade reporting
-* Interactive analytics dashboard
-* Enterprise-ready scalability
-
----
-
-## Demo Highlights
-
-* Upload financial spreadsheets
-* AI-generated executive analysis
-* Trend charts
-* Expense anomaly flags
-* Boardroom-ready insights
+* Authentication
+* Real-time ERP integrations
+* SaaS monetization
 
 ---
 
@@ -188,8 +205,9 @@ http://127.0.0.1:8000
 
 Ensure:
 
-* `.env` is added to `.gitignore`
-* API keys are never committed publicly
+* `.env` is included in `.gitignore`
+* API keys remain private
+* Sensitive financial uploads are securely handled
 
 ---
 
@@ -201,4 +219,5 @@ MIT License
 
 ## Project Positioning
 
-FinanceNarrate AI is positioned as a next-generation GenAI financial intelligence platform bridging traditional financial analytics with executive strategic automation.
+FinanceNarrate AI is positioned as a next-generation GenAI financial intelligence platform that bridges financial analytics, anomaly detection, and strategic executive automation for modern enterprises.
+
